@@ -1,0 +1,20 @@
+[Unit]
+Description=XiaoDu local DCS gateway and XiaoZhi bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xiaodu
+WorkingDirectory=/opt/xiaodu-xiaozhi-bridge
+Environment=TLS_CERT=/opt/xiaodu-xiaozhi-bridge/certs/fullchain.pem
+Environment=TLS_KEY=/opt/xiaodu-xiaozhi-bridge/certs/privkey.pem
+Environment=XIAOZHI_HOST=192.0.2.10
+Environment=XIAOZHI_PORT=8000
+Environment=XIAOZHI_DEVICE_ID=xiaodu-speaker
+ExecStart=/opt/xiaodu-xiaozhi-bridge/.venv/bin/python scripts/du_gateway.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
